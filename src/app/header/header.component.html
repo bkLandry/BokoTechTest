@@ -1,0 +1,35 @@
+<header class="bg-white shadow border-b border-gray-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- gauche : logo + titre (logo réduit sur mobile) -->
+      <div class="flex items-center gap-3">
+        <img src="img/boko_logo.png" alt="logo" class="h-8 w-auto" />
+        <!-- Username caché sur très petit écran -->
+        <div class="hidden sm:block">
+          <div class="text-xs text-gray-400">Hello</div>
+          <div class="text-sm font-semibold text-red-500">Username</div>
+        </div>
+      </div>
+
+      <!-- centre (optionnel) : titre petit sur md+ -->
+      <div class="hidden md:block text-center">
+        <div class="text-sm font-medium text-gray-600">FOUND POSTS</div>
+      </div>
+
+      <!-- droite : notification -->
+      <div class="flex items-center gap-4">
+        <button class="relative p-2 cursor-pointer">
+          <!-- simple cloche emoji / remplacer par SVG si besoin -->
+          <span><i class="ri-notification-3-line text-red-500 text-2xl"></i></span>
+          <span class="absolute top-0 -right-1 bg-red-600 text-white text-xs rounded-full px-1 py-0.5">12</span>
+        </button>
+
+        <!-- hamburger (visible seulement sur mobile) -->
+        <button class="md:hidden p-2" (click)="toggleMenu.emit()">
+          <i class="ri-menu-line text-2xl text-gray-700"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+

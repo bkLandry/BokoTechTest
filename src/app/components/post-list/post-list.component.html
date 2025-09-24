@@ -1,0 +1,22 @@
+<!-- Create post for mobile (show on small only) -->
+          <div class="mb-6 mt-6">
+            <app-create-post></app-create-post>
+          </div>
+
+<div class="grid grid-cols-1 gap-4
+            sm:grid-cols-2
+            md:grid-cols-2
+            lg:grid-cols-3"
+            >
+    @for(p of posts; track $index){
+        <app-post-card 
+            [countryFrom]="p.countryFrom"
+            [amount]="p.amount"
+            [rate]="p.rate"
+            [date]="p.date"
+            [countryTo]="p.countryTo"
+            [amountTo]="p.amountTo">
+        </app-post-card>
+    }
+  
+</div>

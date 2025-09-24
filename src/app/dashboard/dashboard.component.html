@@ -1,0 +1,49 @@
+<div class="min-h-screen bg-gray-100">
+  <!-- on écoute l’event du header -->
+  <app-header (toggleMenu)="drawer.toggle()"></app-header>
+
+  <mat-drawer-container class="">
+
+    <!-- Sidebar -->
+    <mat-drawer #drawer class=" bg-white!" [mode]="isMobile ? 'over' : 'side'" [opened]="!isMobile"
+      style="width: 240px;">
+      <div class="px-4 py-10 flex flex-col gap-5">
+
+        <a class="link-style text-sm font-semibold" routerLink="/" routerLinkActive="active-link"
+          (click)="isMobile ? drawer.close() : null">
+          <i class="ri-home-8-line text-xl px-2"></i>
+          <span>Home</span>
+        </a>
+
+        <a class="link-style text-sm font-semibold" routerLink="/found-post" routerLinkActive="active-link"
+          (click)="isMobile ? drawer.close() : null">
+          <i class="ri-funds-line text-xl px-2"></i>
+          <span>Founds Post</span>
+        </a>
+
+        <a class="link-style text-sm font-semibold" routerLink="/route2" routerLinkActive="active-link"
+          (click)="isMobile ? drawer.close() : null">
+          <i class="ri-chat-3-line text-xl px-2"></i>
+          <span>Messages</span>
+        </a>
+
+        <a class="link-style text-sm font-semibold" routerLink="/route3" routerLinkActive="active-link"
+          (click)="isMobile ? drawer.close() : null">
+          <i class="ri-group-line text-xl px-2"></i>
+          <span>Users</span>
+        </a>
+
+      </div>
+    </mat-drawer>
+
+
+
+    <!-- Main content -->
+    <mat-drawer-content class="px-4">
+      <main class="min-h-screen">
+        <router-outlet></router-outlet>
+      </main>
+    </mat-drawer-content>
+
+  </mat-drawer-container>
+</div>
